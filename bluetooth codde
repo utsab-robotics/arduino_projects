@@ -1,0 +1,56 @@
+#include <SoftwareSerial.h>
+
+// Pin 2 = Arduino RX (Connect Bluetooth TXD here)
+// Pin 3 = Arduino TX (Connect Bluetooth RXD here)
+SoftwareSerial bluetooth(2, 3); 
+
+char data = 0; // Variable to store single character from phone
+
+void setup() {
+  Serial.begin(9600);      // Start Serial Monitor on PC
+  bluetooth.begin(9600);   // Start Bluetooth serial communication
+  
+  pinMode(13, OUTPUT);     // Set built-in LED (Pin 13) as output
+  Serial.println("Bluetooth Ready! Send '1' to ON, '0' to OFF.");
+}
+
+void loop() {
+  // Check if any data is received from Bluetooth
+  if (bluetooth.available() > 0) {
+    
+    data = bluetooth.read(); // Read the incoming character
+    Serial.print("Received: ");
+    Serial.println(data);    // Print received character on Serial Monitor
+
+    if (data == '1') {
+      digitalWrite(13, HIGH);        // Turn LED ON when '1' is received
+      bluetooth.println("LED ON");   // Send confirmation back to phone
+    } 
+    else if (data == '0') {
+      digitalWrite(13, LOW);         // Turn LED OFF when '0' is received
+      bluetooth.println("LED OFF");  // Send confirmation back to phone
+    }
+  }
+}
+
+
+
+
+#include <SoftwareSerial.h>
+
+// Pin 2 = Arduino RX (Connect Bluetooth TXD here)
+// Pin 3 = Arduino TX (Connect Bluetooth RXD here)
+SoftwareSerial bluetooth(2, 3); 
+
+void setup() {
+  Serial.begin(9600);      // Start Serial Monitor on PC
+  bluetooth.begin(9600);   // Start Bluetooth serial communication
+}
+
+void loop() {
+  // Check if any text is received from Bluetooth
+  if (bluetooth.available() > 0) {
+    String data = bluetooth.readString(); // Read the full incoming text (e.g., "Hello World")
+    Serial.println(data);                 // Print the text directly on Serial Monitor
+  }
+}
